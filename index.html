@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Movie Explorer</title>
+  <style>
+    body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background: #f0f0f0;
+  padding: 20px;
+}
+
+.container {
+  max-width: 800px;
+  margin: auto;
+}
+
+input, button {
+  padding: 10px;
+  margin: 10px;
+}
+
+#moviesContainer, #favoritesContainer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.movie-card {
+  background: white;
+  border: 1px solid #ddd;
+  padding: 10px;
+  width: 150px;
+  cursor: pointer;
+  position: relative;
+}
+
+.movie-card img {
+  width: 100%;
+  height: auto;
+}
+
+.favorite-btn {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  background: gold;
+  border: none;
+  cursor: pointer;
+}
+
+#error {
+  color: red;
+  margin-top: 10px;
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎬 Movie Explorer</h1>
+    
+    <input type="text" id="searchInput" placeholder="Search movies..." />
+    <button onclick="searchMovies()">Search</button>
+
+    <div id="moviesContainer"></div>
+    <button id="loadMoreBtn" onclick="loadMore()">Load More</button>
+
+    <h2>Details</h2>
+    <div id="movieDetails"></div>
+
+    <h2>Favorites</h2>
+    <div id="favoritesContainer"></div>
+
+    <div id="error"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
